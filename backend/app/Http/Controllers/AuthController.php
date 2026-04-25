@@ -20,12 +20,17 @@ class AuthController extends Controller
             'name' => ['required', 'string'],
             'email' => ['required', 'string', 'email', 'unique:users,email'],
             'password' => ['required', 'confirmed', Password::defaults()],
+            'image' => ['required', 'image'],  
         ]);
+
+        
+        $imagePath = $request->file('image')->store('avatars', 'public');
 
         User::create([
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
+            'image' => $imagePath, 
         ]);
 
         return response()->json([

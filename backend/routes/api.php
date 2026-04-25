@@ -11,8 +11,7 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('/user', [AuthController::class, 'user']);
-
     Route::post('/logout', [AuthController::class, 'logout']);
-
     Route::post('/create/blog', [BlogController::class, 'createBlog']);
+    Route::get('/blogs', [BlogController::class, 'fetchAllBlog']);
 });

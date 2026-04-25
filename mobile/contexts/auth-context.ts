@@ -1,11 +1,11 @@
 import axios from "@/api/axios";
 import { setToken } from "@/services/auth-storage";
-import { Alert } from "react-native";
 import { create } from "zustand";
 
 interface User {
   name: string;
   email: string;
+  image: string | null;
 }
 
 interface LoginData {
@@ -18,6 +18,7 @@ interface RegisterData {
   email: string;
   password: string;
   password_confirmation: string;
+  image: string | null;
 }
 
 interface AuthState {
@@ -46,15 +47,32 @@ export const useAuth = create<AuthState>((set, get) => ({
       await setToken(response.data.token);
       get().getUser();
     } catch (error: any) {
-      // Alert.alert(error.response.data.errors.password[0])
+      alert(error.response?.data?.message ?? "Login failed.");
     }
   },
 
   register: async (data) => {
     try {
-      await axios.post("/register", data);
+      const formData = new FormData();
+      formData.append("name", data.name);
+      formData.append("email", data.email);
+      formData.append("password", data.password);
+      formData.append("password_confirmation", data.password_confirmation);
+
+      if (data.image) {
+        // ✅ On web, fetch the blob URL and convert to a File
+        const response = await fetch(data.image);
+        const blob = await response.blob();
+        const file = new File([blob], "profile.jpg", { type: blob.type });
+        formData.append("image", file);
+      }
+
+      const response = await axios.post("/register", formData);
+
+      await setToken(response.data.token);
+      get().getUser();
     } catch (error: any) {
-      alert(error.response.data.errors.password[0])
+      alert(error.response?.data?.message ?? "Registration failed.");
     }
   },
 
