@@ -69,7 +69,7 @@ export default function Create() {
       formData.append("title", title);
       formData.append("description", description);
 
-      // ✅ convert blob URL to File for web
+   
       const response = await fetch(image.uri);
       const blob = await response.blob();
       const file = new File([blob], "blog.jpg", { type: blob.type });
@@ -77,7 +77,7 @@ export default function Create() {
 
       await axios.post("/create/blog", formData);
 
-      // ✅ reset
+     
       setTitle("");
       setDescription("");
       setImage(null);
@@ -97,11 +97,11 @@ export default function Create() {
         <TextInput
           value={title}
           onChangeText={setTitle}
-          className="h-12 px-4 border"
-          placeholder="Enter title"
+          className="h-12 px-4 border rounded-full "
+          placeholder="Titolo"
         />
         {errors.title && (
-          <Text className="text-red-500 text-sm mt-1">{errors.title}</Text>
+          <Text className="text-red-500 text-sm mt- ">{errors.title}</Text>
         )}
       </View>
 
@@ -111,7 +111,7 @@ export default function Create() {
           value={description}
           onChangeText={setDescription}
           className="h-12 px-4 border"
-          placeholder="Enter description"
+          placeholder="butngi ug discription"
         />
         {errors.description && (
           <Text className="text-red-500 text-sm mt-1">{errors.description}</Text>
@@ -122,9 +122,9 @@ export default function Create() {
       <View>
         <TouchableOpacity
           onPress={pickImage}
-          className="h-12 bg-blue-500 items-center justify-center"
+          className="h-12 bg-blue-500 items-center justify-center rounded-full"
         >
-          <Text className="text-white">Browse Image</Text>
+          <Text className="text-white">Mamili ug image</Text>
         </TouchableOpacity>
         {errors.image && (
           <Text className="text-red-500 text-sm mt-1">{errors.image}</Text>
@@ -142,7 +142,7 @@ export default function Create() {
         onPress={handleCreateBlog}
         className="h-12 rounded-full bg-green-500 items-center justify-center"
       >
-        <Text className="text-white font-bold">Create Blog</Text>
+        <Text className="text-white font-bold">Maghimo ug Hotdog Blogs!</Text>
       </TouchableOpacity>
     <TouchableOpacity
         onPress={router.back}

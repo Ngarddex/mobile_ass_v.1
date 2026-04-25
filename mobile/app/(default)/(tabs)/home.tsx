@@ -26,7 +26,7 @@ export default function Home() {
 
       <TouchableOpacity
   onPress={() => router.push("/(pages)/home/create" as any)}
-  className="h-12 rounded-full bg-blue-500 items-center justify-center mb-4"
+  className="h-12 rounded-full bg-green-500 items-center justify-center mb-4"
 >
   <Text className="text-white font-bold">Create Blog</Text>
 </TouchableOpacity>
@@ -39,7 +39,7 @@ export default function Home() {
             <Text className="font-bold text-lg">{item.title}</Text>
             <Image
               source={{ uri: `http://127.0.0.1:8000/storage/${item.image}` }}
-              style={{ width: "100%", height: 200 }}
+              style={{ width: "100%", height: 300 }}
             />
             <Text>{item.description}</Text>
           </View>

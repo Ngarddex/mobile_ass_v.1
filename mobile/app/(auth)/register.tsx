@@ -88,16 +88,16 @@ export default function Register() {
 
   return (
     <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
-      <View className="flex-1 items-center justify-center p-4">
-        <View className="bg-white shadow-md p-4 w-full gap-4">
+      <View className="flex-1 items-center justify-center p-4 bg-black/20">
+        <View className="bg-white shadow-md p-4  gap-4 bg-red-300 rounded-full">
           <Text className="text-xl font-bold text-center">Register</Text>
 
-          {/* Image Picker */}
+        
 <TouchableOpacity
   onPress={pickImage}
-  className="h-12 px-4 border items-center justify-center"
+  className="h-12  px-4 border items-center justify-center rounded-full bg-yellow-200"
 >
-  <Text>Pick Image</Text>
+  <Text>pagpili ug picture</Text>
 </TouchableOpacity>
 
 {image && (
@@ -110,12 +110,12 @@ export default function Register() {
   <Text className="text-red-500 text-sm mt-1">{errors.image}</Text>
 )}
 
-          {/* Name */}
+        
           <View>
             <TextInput
               value={name}
               onChangeText={setName}
-              className="h-12 px-4 border"
+              className="h-12 px-4 border rounded-full bg-red-400"
               placeholder="pangalan nimo diri"
             />
             {errors.name && (
@@ -128,7 +128,7 @@ export default function Register() {
             <TextInput
               value={email}
               onChangeText={setEmail}
-              className="h-12 px-4 border"
+              className="h-12 px-4 border rounded-full bg-white"
               placeholder="diri kay email"
               autoCapitalize="none"
             />
@@ -142,8 +142,8 @@ export default function Register() {
             <TextInput
               value={password}
               onChangeText={setPassword}
-              className="h-12 px-4 border"
-              placeholder="password ayaw ng iloveu123"
+              className="h-12 px-4 border rounded-full bg-purple-500"
+              placeholder="password nimo"
               secureTextEntry
             />
             {errors.password && (
@@ -158,7 +158,7 @@ export default function Register() {
             <TextInput
               value={password_confirmation}
               onChangeText={setPasswordConfirmation}
-              className="h-12 px-4 border"
+              className="h-12 px-4 border rounded-full bg-orange-300 "
               placeholder="balika imong password"
               secureTextEntry
             />
@@ -171,14 +171,14 @@ export default function Register() {
 
           <TouchableOpacity
             onPress={handleRegister}
-            className="h-12 rounded-full bg-blue-500 items-center justify-center"
+            className="h-12 rounded-full bg-green-300 items-center justify-center"
           >
             <Text className="text-white font-bold">Maghimo ug Account</Text>
           </TouchableOpacity>
 
           {/* Already have an account */}
           <View className="flex-row justify-center">
-            <Text className="text-gray-500">naa nakay account? </Text>
+       
             <TouchableOpacity onPress={() => router.push("/login")}>
               <Text className="text-blue-500 font-bold">pag Sign-in na</Text>
             </TouchableOpacity>

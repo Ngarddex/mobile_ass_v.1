@@ -35,32 +35,35 @@ export default function Login() {
   };
 
   return (
-    <View className="flex-1 items-center justify-center p-4">
-      <View className="bg-white shadow-md p-4 w-full gap-4">
-        <Text className="text-xl font-bold text-center">Login</Text>
 
-        {/* Email */}
+    
+    
+    <View className="flex-1 items-center justify-center p-4 bg-black/30 ">
+      <View className=" bg-red-300 rounded-full shadow-md p-4 w-full gap-6">
+        <Text className="text-xl font-bold text-center">All About hOtdoggo!!!</Text>
+
+        
         <View>
           <TextInput
             value={email}
             onChangeText={setEmail}
-            className="h-12 px-4 border"
+            className="h-12 px-4 border rounded-full bg-yellow-300 "
             placeholder="email gamita"
             
             autoCapitalize="none"
           />
           {errors.email && (
-            <Text className="text-red-500 text-sm mt-1">{errors.email}</Text>
+            <Text className="text-red-500 text-sm mt-1  ">{errors.email}</Text>
           )}
         </View>
 
-        {/* Password */}
+       
         <View>
-          <TextInput
+          <TextInput 
             value={password}
             onChangeText={setPassword}
-            className="h-12 px-4 border"
-            placeholder="password nimo"
+            className="h-12 px-4 border rounded-full bg-white "
+            placeholder="password nimo "
             secureTextEntry
           />
           {errors.password && (
@@ -70,12 +73,12 @@ export default function Login() {
 
         <TouchableOpacity
           onPress={handleLogin}
-          className="h-12 rounded-full bg-blue-500 items-center justify-center"
+          className="h-12 rounded-full bg-green-500 items-center justify-center"
         >
-          <Text className="text-white font-bold">Mag LOGIN</Text>
+          <Text className="text-white font-bold">Mag sulod</Text>
         </TouchableOpacity>
 
-        {/* register  have an account */}
+        
           <View className="flex-row justify-center">
             <Text className="text-gray-500">wala pakay account? </Text>
             <TouchableOpacity onPress={() => router.push("/register")}>
